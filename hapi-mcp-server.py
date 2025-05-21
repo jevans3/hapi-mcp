@@ -1,19 +1,23 @@
 from mcp.server.fastmcp import FastMCP
 import requests
 import os
+from dotenv import load_dotenv
 
-FHIR_SERVER_URL = os.getenv("HAPI_MCP_SERVER_HOST")
+# FHIR_SERVER_URL = os.getenv("HAPI_MCP_SERVER_HOST")
+FHIR_SERVER_URL = "https://hapi.fhir.org/baseR4"
 print(f"FHIR_SERVER_URL: {FHIR_SERVER_URL}")
 if not FHIR_SERVER_URL:
-    raise ValueError("FHIR_SERVER_URL environment variable is not set. Please set it to the HAPI FHIR server URL.")
+    raise ValueError(
+        "FHIR_SERVER_URL environment variable is not set. Please set it to the HAPI FHIR server URL."
+    )
 
 
 # Initialize the MCP server with a friendly name
 mcp = FastMCP("HAPI-MCP")
 
+
 @mcp.tool()
 def find_patient(patient_id: str) -> dict:
-
     """
     Find a patient by their ID.
     """
@@ -23,6 +27,7 @@ def find_patient(patient_id: str) -> dict:
     patient = response.json()
 
     return patient
+
 
 @mcp.tool()
 def find_medication_requests_by_patient_id(patient_id: str) -> dict:
@@ -34,6 +39,7 @@ def find_medication_requests_by_patient_id(patient_id: str) -> dict:
     medication_requests = response.json()
     return medication_requests
 
+
 @mcp.tool()
 def find_observations_by_patient_id(patient_id: str) -> dict:
     """
@@ -43,6 +49,7 @@ def find_observations_by_patient_id(patient_id: str) -> dict:
     response = requests.get(url)
     observations = response.json()
     return observations
+
 
 @mcp.tool()
 def find_patient_by_name(first_name: str, last_name: str) -> dict:
