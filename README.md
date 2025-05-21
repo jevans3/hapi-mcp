@@ -1,3 +1,8 @@
+## Attribution
+
+This project is based on https://github.com/micklynch/hapi-mcp/
+All credit for the original code goes to the original author.
+
 # Building a Healthcare-Specific MCP Server for Cline
 
 I built a Model Context Protocol (MCP) server to query FHIR servers, designed to work with Cline or other MCP hosts. This project allows doctors to interact with a FHIR API using natural language.
